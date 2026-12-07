@@ -1,5 +1,5 @@
 import { createEquipment, stackItem } from './item';
-import { emptyDrops } from './loot';
+import { batchBeam, emptyDrops } from './loot';
 import { random, nonNegative } from './random';
 import type { Player, Difficulty, RNG } from './types';
 export const bossRequirements = { easy: 1000, hard: 3000, hell: 5000 };
@@ -38,7 +38,7 @@ export function challengeDailyBoss(player: Player, power: number, difficulty: Di
       drops.items.push(set);
     }
     drops.gold = 500 * multiplier; drops.exp = 1000 * multiplier;
-    drops.visualEffect = difficulty === 'easy' ? 'purple' : 'gold';
+    drops.visualEffect = batchBeam(drops.items);
   }
   consumeAttempt(player, currentTime);
   return { canChallenge: true, result: win ? 'win' as const : 'loss' as const, drops };

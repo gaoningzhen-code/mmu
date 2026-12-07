@@ -1,6 +1,6 @@
 import { eventConfigs } from './config';
 import { stackItem } from './item';
-import { emptyDrops, rollLoot } from './loot';
+import { batchBeam, emptyDrops, rollLoot } from './loot';
 import { deriveStats } from './player';
 import { nonNegative } from './random';
 import type { Player, RNG, Drops } from './types';
@@ -67,6 +67,6 @@ export class EventController {
     if (s.wave !== c.waves.length) throw new Error('Unfinished waves');
     const drops = emptyDrops();
     for (const [id, count] of Object.entries(c.finalRewards)) drops.items.push(stackItem(id, count));
-    drops.visualEffect = 'gold'; s.complete = true; this.claimed.set(s.id, s.window); return drops;
+    drops.visualEffect = batchBeam(drops.items); s.complete = true; this.claimed.set(s.id, s.window); return drops;
   }
 }

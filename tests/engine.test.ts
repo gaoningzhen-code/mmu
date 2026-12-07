@@ -69,3 +69,12 @@ it('boss drops high gems and purple-or-better gear',()=>{
  expect(d.items.some(e=>e.kind==='gem'&&['evernight','genesis'].includes(e.id)&&e.count>=3&&e.count<=5)).toBe(true);
  }
 });
+it('ground beams belong only to colored equipment, gems glow on their surface',()=>{
+ const gem=E.stackItem('genesis');
+ expect(E.dropAppearance(gem)).toEqual({beam:'none',surfaceGlow:'subtle'});
+ expect(E.batchBeam([gem,E.stackItem('guard')])).toBe('none');
+ for(const quality of ['white','blue','purple','gold'] as const){
+   const eq=E.createEquipment('map_1_helmet',quality,()=>0);
+   expect(E.batchBeam([eq,gem])).toBe(quality==='white'?'none':quality);
+ }
+});

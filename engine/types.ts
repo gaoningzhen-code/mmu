@@ -14,7 +14,8 @@ export interface StackItem {
   level: number; attrs: Attributes; count: number;
 }
 export type DropItem = Equipment | StackItem;
-export interface Drops { items: DropItem[]; gold: number; exp: number; visualEffect: Quality }
+export type DropBeam = Exclude<Quality, 'white'> | 'none';
+export interface Drops { items: DropItem[]; gold: number; exp: number; visualEffect: DropBeam }
 export interface Player {
   level: number; exp: number; freePoints: number;
   stats: { strength: number; agility: number; vitality: number; intelligence: number };
