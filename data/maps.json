@@ -1,0 +1,112 @@
+[
+  {
+    "id": "map_1",
+    "name": "荒野平原",
+    "requiredLevel": 1,
+    "monsterIds": [
+      "map_1_mob_1",
+      "map_1_mob_2",
+      "map_1_mob_3",
+      "map_1_mob_4",
+      "map_1_mob_5",
+      "map_1_mob_6"
+    ],
+    "bossId": "map_1_boss",
+    "equipmentIds": [
+      "map_1_weapon",
+      "map_1_helmet",
+      "map_1_armor",
+      "map_1_pants",
+      "map_1_boots"
+    ],
+    "secondsPerKill": 6
+  },
+  {
+    "id": "map_2",
+    "name": "幽影森林",
+    "requiredLevel": 40,
+    "monsterIds": [
+      "map_2_mob_1",
+      "map_2_mob_2",
+      "map_2_mob_3",
+      "map_2_mob_4",
+      "map_2_mob_5",
+      "map_2_mob_6"
+    ],
+    "bossId": "map_2_boss",
+    "equipmentIds": [
+      "map_2_weapon",
+      "map_2_helmet",
+      "map_2_armor",
+      "map_2_pants",
+      "map_2_boots"
+    ],
+    "secondsPerKill": 6
+  },
+  {
+    "id": "map_3",
+    "name": "寒霜冰原",
+    "requiredLevel": 85,
+    "monsterIds": [
+      "map_3_mob_1",
+      "map_3_mob_2",
+      "map_3_mob_3",
+      "map_3_mob_4",
+      "map_3_mob_5",
+      "map_3_mob_6"
+    ],
+    "bossId": "map_3_boss",
+    "equipmentIds": [
+      "map_3_weapon",
+      "map_3_helmet",
+      "map_3_armor",
+      "map_3_pants",
+      "map_3_boots"
+    ],
+    "secondsPerKill": 6
+  },
+  {
+    "id": "map_4",
+    "name": "熔岩地狱",
+    "requiredLevel": 130,
+    "monsterIds": [
+      "map_4_mob_1",
+      "map_4_mob_2",
+      "map_4_mob_3",
+      "map_4_mob_4",
+      "map_4_mob_5",
+      "map_4_mob_6"
+    ],
+    "bossId": "map_4_boss",
+    "equipmentIds": [
+      "map_4_weapon",
+      "map_4_helmet",
+      "map_4_armor",
+      "map_4_pants",
+      "map_4_boots"
+    ],
+    "secondsPerKill": 6
+  },
+  {
+    "id": "map_5",
+    "name": "混沌深渊",
+    "requiredLevel": 180,
+    "monsterIds": [
+      "map_5_mob_1",
+      "map_5_mob_2",
+      "map_5_mob_3",
+      "map_5_mob_4",
+      "map_5_mob_5",
+      "map_5_mob_6"
+    ],
+    "bossId": "map_5_boss",
+    "equipmentIds": [
+      "map_5_weapon",
+      "map_5_helmet",
+      "map_5_armor",
+      "map_5_pants",
+      "map_5_boots"
+    ],
+    "secondsPerKill": 6
+  }
+]

@@ -1,0 +1,2144 @@
+{
+  "difficultyMultipliers": {
+    "easy": 1,
+    "hard": 1.5,
+    "hell": 2
+  },
+  "tables": {
+    "map_1_mob_1": {
+      "mapId": "map_1",
+      "monsterId": "map_1_mob_1",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_1_mob_2": {
+      "mapId": "map_1",
+      "monsterId": "map_1_mob_2",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_1_mob_3": {
+      "mapId": "map_1",
+      "monsterId": "map_1_mob_3",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_1_mob_4": {
+      "mapId": "map_1",
+      "monsterId": "map_1_mob_4",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_1_mob_5": {
+      "mapId": "map_1",
+      "monsterId": "map_1_mob_5",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_1_mob_6": {
+      "mapId": "map_1",
+      "monsterId": "map_1_mob_6",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.65
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.3
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.05
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_1_boss": {
+      "mapId": "map_1",
+      "monsterId": "map_1_boss",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "blue",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.8
+        },
+        {
+          "itemIds": [
+            "map_1_weapon",
+            "map_1_helmet",
+            "map_1_armor",
+            "map_1_pants",
+            "map_1_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.2
+        }
+      ],
+      "gemChance": 1,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        3,
+        5
+      ]
+    },
+    "map_2_mob_1": {
+      "mapId": "map_2",
+      "monsterId": "map_2_mob_1",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_2_mob_2": {
+      "mapId": "map_2",
+      "monsterId": "map_2_mob_2",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_2_mob_3": {
+      "mapId": "map_2",
+      "monsterId": "map_2_mob_3",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_2_mob_4": {
+      "mapId": "map_2",
+      "monsterId": "map_2_mob_4",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_2_mob_5": {
+      "mapId": "map_2",
+      "monsterId": "map_2_mob_5",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_2_mob_6": {
+      "mapId": "map_2",
+      "monsterId": "map_2_mob_6",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.65
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.3
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.05
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_2_boss": {
+      "mapId": "map_2",
+      "monsterId": "map_2_boss",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "blue",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.8
+        },
+        {
+          "itemIds": [
+            "map_2_weapon",
+            "map_2_helmet",
+            "map_2_armor",
+            "map_2_pants",
+            "map_2_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.2
+        }
+      ],
+      "gemChance": 1,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        3,
+        5
+      ]
+    },
+    "map_3_mob_1": {
+      "mapId": "map_3",
+      "monsterId": "map_3_mob_1",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_3_mob_2": {
+      "mapId": "map_3",
+      "monsterId": "map_3_mob_2",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_3_mob_3": {
+      "mapId": "map_3",
+      "monsterId": "map_3_mob_3",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_3_mob_4": {
+      "mapId": "map_3",
+      "monsterId": "map_3_mob_4",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_3_mob_5": {
+      "mapId": "map_3",
+      "monsterId": "map_3_mob_5",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_3_mob_6": {
+      "mapId": "map_3",
+      "monsterId": "map_3_mob_6",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.65
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.3
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.05
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_3_boss": {
+      "mapId": "map_3",
+      "monsterId": "map_3_boss",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "blue",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.8
+        },
+        {
+          "itemIds": [
+            "map_3_weapon",
+            "map_3_helmet",
+            "map_3_armor",
+            "map_3_pants",
+            "map_3_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.2
+        }
+      ],
+      "gemChance": 1,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        3,
+        5
+      ]
+    },
+    "map_4_mob_1": {
+      "mapId": "map_4",
+      "monsterId": "map_4_mob_1",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_4_mob_2": {
+      "mapId": "map_4",
+      "monsterId": "map_4_mob_2",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_4_mob_3": {
+      "mapId": "map_4",
+      "monsterId": "map_4_mob_3",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_4_mob_4": {
+      "mapId": "map_4",
+      "monsterId": "map_4_mob_4",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_4_mob_5": {
+      "mapId": "map_4",
+      "monsterId": "map_4_mob_5",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_4_mob_6": {
+      "mapId": "map_4",
+      "monsterId": "map_4_mob_6",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.65
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.3
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.05
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_4_boss": {
+      "mapId": "map_4",
+      "monsterId": "map_4_boss",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "blue",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.8
+        },
+        {
+          "itemIds": [
+            "map_4_weapon",
+            "map_4_helmet",
+            "map_4_armor",
+            "map_4_pants",
+            "map_4_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.2
+        }
+      ],
+      "gemChance": 1,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        3,
+        5
+      ]
+    },
+    "map_5_mob_1": {
+      "mapId": "map_5",
+      "monsterId": "map_5_mob_1",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_5_mob_2": {
+      "mapId": "map_5",
+      "monsterId": "map_5_mob_2",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_5_mob_3": {
+      "mapId": "map_5",
+      "monsterId": "map_5_mob_3",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_5_mob_4": {
+      "mapId": "map_5",
+      "monsterId": "map_5_mob_4",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_5_mob_5": {
+      "mapId": "map_5",
+      "monsterId": "map_5_mob_5",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "white",
+          "probability": 0.2
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.05
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.01
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.001
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_5_mob_6": {
+      "mapId": "map_5",
+      "monsterId": "map_5_mob_6",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "blue",
+          "probability": 0.65
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.3
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.05
+        }
+      ],
+      "gemChance": 0.32,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        1,
+        1
+      ]
+    },
+    "map_5_boss": {
+      "mapId": "map_5",
+      "monsterId": "map_5_boss",
+      "equipment": [
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "white",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "blue",
+          "probability": 0
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "purple",
+          "probability": 0.8
+        },
+        {
+          "itemIds": [
+            "map_5_weapon",
+            "map_5_helmet",
+            "map_5_armor",
+            "map_5_pants",
+            "map_5_boots"
+          ],
+          "quality": "gold",
+          "probability": 0.2
+        }
+      ],
+      "gemChance": 1,
+      "gemIds": [
+        "starlight",
+        "dawn",
+        "evernight",
+        "genesis"
+      ],
+      "gemCount": [
+        3,
+        5
+      ]
+    }
+  }
+}

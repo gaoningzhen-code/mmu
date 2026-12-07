@@ -1,0 +1,142 @@
+{
+  "luckPerFailure": 2,
+  "luckBonusPerPoint": 0.01,
+  "maxLuckBonus": 0.2,
+  "levels": [
+    {
+      "targetLevel": 1,
+      "band": "safe",
+      "successRate": 1,
+      "gemType": "starlight",
+      "gemCount": 1,
+      "failure": "none",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 2,
+      "band": "safe",
+      "successRate": 1,
+      "gemType": "starlight",
+      "gemCount": 1,
+      "failure": "none",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 3,
+      "band": "safe",
+      "successRate": 1,
+      "gemType": "starlight",
+      "gemCount": 1,
+      "failure": "none",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 4,
+      "band": "safe",
+      "successRate": 1,
+      "gemType": "starlight",
+      "gemCount": 2,
+      "failure": "none",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 5,
+      "band": "safe",
+      "successRate": 1,
+      "gemType": "starlight",
+      "gemCount": 2,
+      "failure": "none",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 6,
+      "band": "safe",
+      "successRate": 1,
+      "gemType": "starlight",
+      "gemCount": 2,
+      "failure": "none",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 7,
+      "band": "risk",
+      "successRate": 0.75,
+      "gemType": "dawn",
+      "gemCount": 2,
+      "failure": "downgrade",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 8,
+      "band": "risk",
+      "successRate": 0.65,
+      "gemType": "dawn",
+      "gemCount": 3,
+      "failure": "downgrade",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 9,
+      "band": "risk",
+      "successRate": 0.55,
+      "gemType": "dawn",
+      "gemCount": 4,
+      "failure": "downgrade",
+      "destroyChance": 0
+    },
+    {
+      "targetLevel": 10,
+      "band": "break",
+      "successRate": 0.5,
+      "gemType": "evernight",
+      "gemCount": 3,
+      "failure": "breakOrReset",
+      "destroyChance": 0.5
+    },
+    {
+      "targetLevel": 11,
+      "band": "break",
+      "successRate": 0.4,
+      "gemType": "evernight",
+      "gemCount": 4,
+      "failure": "breakOrReset",
+      "destroyChance": 0.5
+    },
+    {
+      "targetLevel": 12,
+      "band": "break",
+      "successRate": 0.3,
+      "gemType": "evernight",
+      "gemCount": 6,
+      "failure": "breakOrReset",
+      "destroyChance": 0.5
+    },
+    {
+      "targetLevel": 13,
+      "band": "extreme",
+      "successRate": 0.25,
+      "gemType": "genesis",
+      "gemCount": 5,
+      "failure": "destroy",
+      "destroyChance": 1
+    },
+    {
+      "targetLevel": 14,
+      "band": "extreme",
+      "successRate": 0.18,
+      "gemType": "genesis",
+      "gemCount": 7,
+      "failure": "destroy",
+      "destroyChance": 1
+    },
+    {
+      "targetLevel": 15,
+      "band": "extreme",
+      "successRate": 0.12,
+      "gemType": "genesis",
+      "gemCount": 10,
+      "failure": "destroy",
+      "destroyChance": 1
+    }
+  ]
+}

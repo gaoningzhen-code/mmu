@@ -1,0 +1,536 @@
+[
+  {
+    "id": "map_1_weapon",
+    "name": "晨砂刃",
+    "kind": "equipment",
+    "slot": "weapon",
+    "level": 1,
+    "quality": "white",
+    "attrs": {
+      "attack": 10,
+      "defense": 0
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_1_helmet",
+    "name": "晨砂冠",
+    "kind": "equipment",
+    "slot": "helmet",
+    "level": 1,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 3
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_1_armor",
+    "name": "晨砂铠",
+    "kind": "equipment",
+    "slot": "armor",
+    "level": 1,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 3
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_1_pants",
+    "name": "晨砂护腿",
+    "kind": "equipment",
+    "slot": "pants",
+    "level": 1,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 3
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_1_boots",
+    "name": "晨砂战靴",
+    "kind": "equipment",
+    "slot": "boots",
+    "level": 1,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 3
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_2_weapon",
+    "name": "暮林刃",
+    "kind": "equipment",
+    "slot": "weapon",
+    "level": 40,
+    "quality": "white",
+    "attrs": {
+      "attack": 30,
+      "defense": 0
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_2_helmet",
+    "name": "暮林冠",
+    "kind": "equipment",
+    "slot": "helmet",
+    "level": 40,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 11
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_2_armor",
+    "name": "暮林铠",
+    "kind": "equipment",
+    "slot": "armor",
+    "level": 40,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 11
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_2_pants",
+    "name": "暮林护腿",
+    "kind": "equipment",
+    "slot": "pants",
+    "level": 40,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 11
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_2_boots",
+    "name": "暮林战靴",
+    "kind": "equipment",
+    "slot": "boots",
+    "level": 40,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 11
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_3_weapon",
+    "name": "霜羽刃",
+    "kind": "equipment",
+    "slot": "weapon",
+    "level": 85,
+    "quality": "white",
+    "attrs": {
+      "attack": 50,
+      "defense": 0
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_3_helmet",
+    "name": "霜羽冠",
+    "kind": "equipment",
+    "slot": "helmet",
+    "level": 85,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 19
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_3_armor",
+    "name": "霜羽铠",
+    "kind": "equipment",
+    "slot": "armor",
+    "level": 85,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 19
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_3_pants",
+    "name": "霜羽护腿",
+    "kind": "equipment",
+    "slot": "pants",
+    "level": 85,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 19
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_3_boots",
+    "name": "霜羽战靴",
+    "kind": "equipment",
+    "slot": "boots",
+    "level": 85,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 19
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_4_weapon",
+    "name": "赤曜刃",
+    "kind": "equipment",
+    "slot": "weapon",
+    "level": 130,
+    "quality": "white",
+    "attrs": {
+      "attack": 70,
+      "defense": 0
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_4_helmet",
+    "name": "赤曜冠",
+    "kind": "equipment",
+    "slot": "helmet",
+    "level": 130,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 27
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_4_armor",
+    "name": "赤曜铠",
+    "kind": "equipment",
+    "slot": "armor",
+    "level": 130,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 27
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_4_pants",
+    "name": "赤曜护腿",
+    "kind": "equipment",
+    "slot": "pants",
+    "level": 130,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 27
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_4_boots",
+    "name": "赤曜战靴",
+    "kind": "equipment",
+    "slot": "boots",
+    "level": 130,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 27
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_5_weapon",
+    "name": "星渊刃",
+    "kind": "equipment",
+    "slot": "weapon",
+    "level": 180,
+    "quality": "white",
+    "attrs": {
+      "attack": 90,
+      "defense": 0
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_5_helmet",
+    "name": "星渊冠",
+    "kind": "equipment",
+    "slot": "helmet",
+    "level": 180,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 35
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_5_armor",
+    "name": "星渊铠",
+    "kind": "equipment",
+    "slot": "armor",
+    "level": 180,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 35
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_5_pants",
+    "name": "星渊护腿",
+    "kind": "equipment",
+    "slot": "pants",
+    "level": 180,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 35
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "map_5_boots",
+    "name": "星渊战靴",
+    "kind": "equipment",
+    "slot": "boots",
+    "level": 180,
+    "quality": "white",
+    "attrs": {
+      "attack": 0,
+      "defense": 35
+    },
+    "affixPool": [
+      "attackPercent",
+      "defensePercent",
+      "critChance",
+      "lifeSteal"
+    ]
+  },
+  {
+    "id": "starlight",
+    "name": "星辉石",
+    "kind": "gem",
+    "quality": "white",
+    "level": 1,
+    "attrs": {
+      "attack": 0,
+      "defense": 0
+    },
+    "affixPool": []
+  },
+  {
+    "id": "dawn",
+    "name": "破晓石",
+    "kind": "gem",
+    "quality": "blue",
+    "level": 1,
+    "attrs": {
+      "attack": 0,
+      "defense": 0
+    },
+    "affixPool": []
+  },
+  {
+    "id": "evernight",
+    "name": "永夜石",
+    "kind": "gem",
+    "quality": "purple",
+    "level": 1,
+    "attrs": {
+      "attack": 0,
+      "defense": 0
+    },
+    "affixPool": []
+  },
+  {
+    "id": "genesis",
+    "name": "创世石",
+    "kind": "gem",
+    "quality": "gold",
+    "level": 1,
+    "attrs": {
+      "attack": 0,
+      "defense": 0
+    },
+    "affixPool": []
+  },
+  {
+    "id": "guard",
+    "name": "星盾符",
+    "kind": "guard",
+    "quality": "purple",
+    "level": 1,
+    "attrs": {
+      "attack": 0,
+      "defense": 0
+    },
+    "affixPool": []
+  },
+  {
+    "id": "renewal",
+    "name": "复生晶核",
+    "kind": "material",
+    "quality": "purple",
+    "level": 1,
+    "attrs": {
+      "attack": 0,
+      "defense": 0
+    },
+    "affixPool": []
+  },
+  {
+    "id": "fluorescent",
+    "name": "流光晶核",
+    "kind": "material",
+    "quality": "gold",
+    "level": 1,
+    "attrs": {
+      "attack": 0,
+      "defense": 0
+    },
+    "affixPool": []
+  }
+]

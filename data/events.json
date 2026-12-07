@@ -1,0 +1,82 @@
+[
+  {
+    "id": "ash_corridor",
+    "name": "灰烬回廊",
+    "cron": "0 */2 * * *",
+    "durationSeconds": 900,
+    "timezoneOffsetMinutes": 480,
+    "requiredLevel": 40,
+    "requiredPower": 1000,
+    "waves": [
+      {
+        "id": "ash_1",
+        "monsterIds": [
+          "map_2_mob_1"
+        ],
+        "dropMonsterId": "map_2_mob_6"
+      },
+      {
+        "id": "ash_2",
+        "monsterIds": [
+          "map_2_mob_1",
+          "map_2_mob_1"
+        ],
+        "dropMonsterId": "map_2_mob_6"
+      },
+      {
+        "id": "ash_3",
+        "monsterIds": [
+          "map_2_mob_1",
+          "map_2_mob_1",
+          "map_2_mob_1"
+        ],
+        "dropMonsterId": "map_2_boss"
+      }
+    ],
+    "bossId": "map_2_boss",
+    "finalRewards": {
+      "renewal": 2,
+      "fluorescent": 1
+    }
+  },
+  {
+    "id": "star_arena",
+    "name": "星渊试场",
+    "cron": "30 */2 * * *",
+    "durationSeconds": 900,
+    "timezoneOffsetMinutes": 480,
+    "requiredLevel": 85,
+    "requiredPower": 3000,
+    "waves": [
+      {
+        "id": "star_1",
+        "monsterIds": [
+          "map_3_mob_2"
+        ],
+        "dropMonsterId": "map_3_mob_6"
+      },
+      {
+        "id": "star_2",
+        "monsterIds": [
+          "map_3_mob_2",
+          "map_3_mob_2"
+        ],
+        "dropMonsterId": "map_3_mob_6"
+      },
+      {
+        "id": "star_3",
+        "monsterIds": [
+          "map_3_mob_2",
+          "map_3_mob_2",
+          "map_3_mob_2"
+        ],
+        "dropMonsterId": "map_3_boss"
+      }
+    ],
+    "bossId": "map_3_boss",
+    "finalRewards": {
+      "renewal": 4,
+      "fluorescent": 2
+    }
+  }
+]
