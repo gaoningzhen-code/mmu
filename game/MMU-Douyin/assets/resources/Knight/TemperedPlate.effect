@@ -78,7 +78,10 @@ CCProgram plate-fs %{
     vec3 movingLight=edgeLight*(reflected/(1.+.19*reflected));
     vec3 trim=hot*relief*mix(lacquer*.72, mix(vec3(1.,.19,.018),vec3(1.,.75,.28),gilding)*2.3,peak);
     // Unenhanced armor is lit exclusively by the scene and environment.
-    return trim+movingLight;
+    // The central lacquer island retains dark tones between moving highlights.
+    vec2 inset=min(v_uv-vec2(.796,.69),vec2(.976,.87)-v_uv);
+    float field=smoothstep(.002,.021,min(inset.x,inset.y));
+    return trim*mix(1.,.13,field)+movingLight;
   }
   #include <lighting-models/includes/standard>
   #include <surfaces/includes/standard-fs>
