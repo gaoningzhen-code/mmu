@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Label, Color, Mesh, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, tween, EventTouch } from 'cc';
+import { _decorator, Component, Node, Label, Color, Mesh, view, ResolutionPolicy, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, tween, EventTouch } from 'cc';
 import { Combat, createPlayer, applyDrops, equip, enhance, enhancementRule, createEquipment, stackItem, emptyDrops, dropAppearance } from './Rules.ts';
 const {ccclass}=_decorator;
 @ccclass('Hunt')
@@ -10,18 +10,24 @@ export class Hunt extends Component {
   pending:any[]=[]; markers:Node[]=[]; kills=0; stage='hunt';
   private forms=new Map<boolean,Mesh>();
   private surfaces=new Map<string,Material>();
+  private engaged=false;
   start(){
+    view.setDesignResolutionSize(720,1280,ResolutionPolicy.SHOW_ALL);
     profiler.hideStats();
     const scene=this.node.scene!;
     this.hero=scene.getChildByName('骑士')!;
     this.hud=scene.getChildByName('Canvas')!;
     this.sword=this.hero.getComponent(MeshRenderer)!.getMaterialInstance(2)!;
+    this.sword.recompileShaders({USE_EMISSIVE_MAP:false});
     this.glow(0);
     this.block('荒野',new Vec3(0,-1.05,0),new Vec3(14,.14,22),new Color(63,65,47),false);
     for(let i=0;i<24;i++){
       const side=i%2===0?-1:1;
       this.block('碎岩',new Vec3(side*(2.1+(i%5)*.24),-.94,(i%12)-6),new Vec3(.22+i%3*.09,.18,.38),new Color(98,92,76));
     }
+    const field=new Node('点击荒兽出击');this.hud.addChild(field);field.layer=Layers.Enum.UI_2D;
+    field.addComponent(UITransform).setContentSize(720,660);
+    field.on(Node.EventType.TOUCH_END,()=>{if(this.stage==='hunt')this.act();},this);
     this.text('荒野平原',0,520,46);
     this.status=this.text('',0,451,27);this.message=this.text('',0,-365,26);
     this.action=this.button('出击',0,-485,()=>this.act());
@@ -48,20 +54,24 @@ export class Hunt extends Component {
     n.on(Node.EventType.TOUCH_END,(_e:EventTouch)=>run(),this);return l;
   }
   spawn(){
-    this.stage='hunt';this.target=this.fight.spawnMonster('map_1_mob_1',.9,-1.4);
-    this.enemy=new Node('荒兽');this.node.scene!.addChild(this.enemy);
+    this.engaged=false;this.stage='hunt';this.target=this.fight.spawnMonster('map_1_mob_1',.9,-1.4);
+    this.enemy=new Node('荒兽');this.enemy.setPosition(this.target.x,-.94,this.target.y);this.node.scene!.addChild(this.enemy);
     this.block('躯干',new Vec3(0,.35,0),new Vec3(.8,.68,1.15),new Color(112,80,61),true,this.enemy);
     this.block('兽首',new Vec3(0,.35,.55),new Vec3(.6,.5,.5),new Color(93,68,53),true,this.enemy);
     for(const x of [-.25,.25]){
       this.block('獠牙',new Vec3(x,.32,.78),new Vec3(.09,.25,.10),new Color(229,212,172),true,this.enemy);
       for(const z of [-.33,.33])this.block('兽足',new Vec3(x,.14,z),new Vec3(.18,.37,.2),new Color(78,61,51),true,this.enemy);
     }
-    this.message.string='荒兽逼近，点击出击';this.action.string='出击';
+    this.message.string='点荒兽或下方「出击」开始';this.action.string='出击';
   }
   act(){
     if(this.stage==='hunt'){
       // Strike, then cast the area skill when available. Combat owns damage and cooldowns.
-      this.hero.setRotationFromEuler(0,145,0);this.fight.playerAttack();this.fight.castSkill('star_burst');
+      this.engaged=true;
+      this.hero.setRotationFromEuler(0,145,0);
+      const hp=this.target.hp;
+      this.fight.playerAttack();this.fight.castSkill('star_burst');
+      this.message.string=this.target.hp<hp?'命中 · 荒兽剩余生命 '+this.target.hp:'攻击恢复中 · 荒兽剩余生命 '+this.target.hp;
       tween(this.hero).to(.18,{eulerAngles:new Vec3(0,55,0)}).start();
       for(const e of this.fight.drainEvents())if(e.type==='kill'){
         this.kills++;this.stage='loot';this.pending=[...e.drops.items];
@@ -90,12 +100,18 @@ export class Hunt extends Component {
   }
   rule(){const w=this.player.equipment.weapon;return w&&w.enhanceLevel<15?enhancementRule(w.enhanceLevel+1):null;}
   glow(level:number){
-    const v=level===0?0:Math.min(255,65+level*13);
-    this.sword.setProperty('emissive',new Color(v,v,v,255));
+    const ember = Math.min(level / 9, 1);
+    const gold = Math.max(0, (level - 9) / 6);
+    this.sword.setProperty('emissive', new Color(
+      Math.round(192 * ember + 63 * gold),
+      Math.round(64 * ember + 152 * gold),
+      Math.round(16 * ember + 99 * gold), 255));
+    const intensity = 1 + 1.5 * gold * gold;
+    this.sword.setProperty('emissiveScale', new Vec3(intensity, intensity, intensity));
   }
   refresh(){const w=this.player.equipment.weapon;this.status.string=(w?w.name+' +'+w.enhanceLevel:'训练剑')+'    星辉石 '+(this.player.inventory.starlight||0)+'    金币 '+this.player.gold;}
   update(dt:number){
-    if(!this.enemy||this.stage!=='hunt')return;
+    if(!this.enemy||!this.engaged||this.stage!=='hunt')return;
     this.fight.update(Math.min(dt,.1));this.enemy.setPosition(this.target.x,-.94,this.target.y);
     if(this.fight.hero.hp<=0){this.stage='next';this.enemy.destroy();this.fight=new Combat(this.player,'map_1',Math.random,'manual');this.message.string='已退回营地';this.action.string='重新挑战';}
   }
