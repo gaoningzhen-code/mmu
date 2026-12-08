@@ -29,9 +29,7 @@ export class Hunt extends Component {
     this.knightMesh=this.hero.getComponent(MeshRenderer)!;
     this.sword=this.knightMesh.getMaterialInstance(2)!;
     this.applyEmissionMap('BladeHeat', [this.sword]);
-    const armor = [0,1].map(slot => this.knightMesh.getMaterialInstance(slot)!);
-    this.applyEmissionMap('ArmorInlay', armor);
-    for (const plate of armor) plate.setProperty('emissiveScale', new Vec3(1.05,.85,.7));
+    this.applyArmorFinish();
     this.glow(0);
     this.landscape=new Wilderness(scene.getChildByName('Main Camera')!.getComponent(Camera)!);
     this.landscape.shadow(this.hero,-.95,1.1);
@@ -114,6 +112,23 @@ export class Hunt extends Component {
     this.refresh();
   }
   rule(){const w=this.player.equipment.weapon;return w&&w.enhanceLevel<15?enhancementRule(w.enhanceLevel+1):null;}
+  private applyArmorFinish() {
+    resources.load(['Knight/ForgedPlate/texture','Knight/ForgedFinish/texture'],Texture2D,(err,textures)=>{
+      if(err){console.error(err);return;}
+      if(!this.isValid)return;
+      const [color,finish]=textures;
+      for(const slot of [0,1]){
+        const plate=this.knightMesh.getMaterialInstance(slot)!;
+        plate.recompileShaders({USE_ALBEDO_MAP:true,USE_PBR_MAP:true,USE_EMISSIVE_MAP:true});
+        plate.setProperty('mainTexture',color);
+        plate.setProperty('pbrMap',finish);
+        plate.setProperty('roughness',1);
+        plate.setProperty('metallic',1);
+        plate.setProperty('emissiveMap',color);
+        plate.setProperty('emissiveScale',new Vec3(.48,.43,.38));
+      }
+    });
+  }
   private applyEmissionMap(name: string, materials: Material[]) {
     resources.load('Knight/'+name+'/texture',Texture2D,(err,texture)=>{
       if(err){console.error(err);return;}
