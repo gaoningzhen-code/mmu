@@ -38,12 +38,20 @@ CCProgram plate-fs %{
   uniform sampler2D plateFinish;
   #define CC_SURFACES_FRAGMENT_MODIFY_BASECOLOR_AND_TRANSPARENCY
   vec4 SurfacesFragmentModifyBaseColorAndTransparency() {
-    return vec4(SRGBToLinear(texture(plateColor,v_uv).rgb),1.);
+    vec3 paint=texture(plateColor,v_uv).rgb;
+    float gilt=smoothstep(.70,.81,texture(plateFinish,v_uv).b);
+    // Give exposed brass its own reflectance instead of the red lacquer tint.
+    float value=smoothstep(.12,.86,paint.r);
+    vec3 brass=mix(vec3(.29,.145,.041),vec3(.94,.63,.24),value);
+    return vec4(mix(SRGBToLinear(paint),brass,gilt),1.);
   }
   #define CC_SURFACES_FRAGMENT_MODIFY_PBRPARAMS
   vec4 SurfacesFragmentModifyPBRParams() {
     vec4 finish=texture(plateFinish,v_uv);
-    return vec4(1.,clamp(finish.g*.66,.17,.46),min(1.,finish.b+.12),.76);
+    // Gold trim is smoother and more metallic than the oxblood lacquer.
+    float gold=smoothstep(.64,.82,finish.b);
+    float roughness=mix(clamp(finish.g*.92,.29,.49),.17,gold);
+    return vec4(1.,roughness,mix(.48,.97,gold),.68);
   }
   #define CC_SURFACES_FRAGMENT_MODIFY_EMISSIVE
   vec3 SurfacesFragmentModifyEmissive() {
@@ -65,11 +73,12 @@ CCProgram plate-fs %{
     vec3 lacquer=mix(vec3(.65,.044,.008),vec3(1.,.51,.075),gilding);
     vec3 edgeLight=mix(vec3(1.,.53,.32),vec3(1.,.88,.59),gilding);
     float polished=.18+.82*relief;
-    float strength=mix(.43,1.9+2.35*peak,hot);
+    float strength=hot*(1.9+2.35*peak);
     float reflected=polished*strength*(strip*.84+crest*2.4+kick*1.35+grazing*.24);
     vec3 movingLight=edgeLight*(reflected/(1.+.19*reflected));
     vec3 trim=hot*relief*mix(lacquer*.72, mix(vec3(1.,.19,.018),vec3(1.,.75,.28),gilding)*2.3,peak);
-    return SRGBToLinear(surface)*vec3(.39,.34,.31)+trim+movingLight;
+    // Unenhanced armor is lit exclusively by the scene and environment.
+    return trim+movingLight;
   }
   #include <lighting-models/includes/standard>
   #include <surfaces/includes/standard-fs>

@@ -299,7 +299,7 @@
     "_diffuseMapHDR": null,
     "_diffuseMapLDR": null,
     "_enabled": true,
-    "_useIBL": false,
+    "_envLightingType": 1,
     "_useHDR": true
   },
   {
