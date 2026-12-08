@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Label, Color, Mesh, view, ResolutionPolicy, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, tween, EventTouch } from 'cc';
+import { _decorator, Component, Node, Label, Color, Mesh, view, ResolutionPolicy, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, EventTouch } from 'cc';
 import { Combat, createPlayer, applyDrops, equip, enhance, enhancementRule, createEquipment, stackItem, emptyDrops, dropAppearance } from './Rules.ts';
 const {ccclass}=_decorator;
 @ccclass('Hunt')
@@ -11,13 +11,17 @@ export class Hunt extends Component {
   private forms=new Map<boolean,Mesh>();
   private surfaces=new Map<string,Material>();
   private engaged=false;
+  private knightMesh!: MeshRenderer;
+  private swingTime = -1;
+  private swingWeights = [0, 0];
   start(){
     view.setDesignResolutionSize(720,1280,ResolutionPolicy.SHOW_ALL);
     profiler.hideStats();
     const scene=this.node.scene!;
     this.hero=scene.getChildByName('骑士')!;
     this.hud=scene.getChildByName('Canvas')!;
-    this.sword=this.hero.getComponent(MeshRenderer)!.getMaterialInstance(2)!;
+    this.knightMesh=this.hero.getComponent(MeshRenderer)!;
+    this.sword=this.knightMesh.getMaterialInstance(2)!;
     this.sword.recompileShaders({USE_EMISSIVE_MAP:false});
     this.glow(0);
     this.block('荒野',new Vec3(0,-1.05,0),new Vec3(14,.14,22),new Color(63,65,47),false);
@@ -68,11 +72,12 @@ export class Hunt extends Component {
     if(this.stage==='hunt'){
       // Strike, then cast the area skill when available. Combat owns damage and cooldowns.
       this.engaged=true;
-      this.hero.setRotationFromEuler(0,145,0);
+
       const hp=this.target.hp;
-      this.fight.playerAttack();this.fight.castSkill('star_burst');
+      const struck = this.fight.playerAttack();
+      const cast = this.fight.castSkill('star_burst');
+      if (struck || cast) this.swingTime = 0;
       this.message.string=this.target.hp<hp?'命中 · 荒兽剩余生命 '+this.target.hp:'攻击恢复中 · 荒兽剩余生命 '+this.target.hp;
-      tween(this.hero).to(.18,{eulerAngles:new Vec3(0,55,0)}).start();
       for(const e of this.fight.drainEvents())if(e.type==='kill'){
         this.kills++;this.stage='loot';this.pending=[...e.drops.items];
         if(this.kills===1)this.pending.push(createEquipment('map_1_weapon','white'),stackItem('starlight',1));
@@ -89,7 +94,7 @@ export class Hunt extends Component {
       if(!this.player.equipment.weapon){const w=this.player.bag.find((e:any)=>e.slot==='weapon'&&Number(e.id.slice(1))>=id);if(w)equip(this.player,w.id);}
       this.pending=[];this.markers.forEach(n=>n.destroy());this.markers=[];
       const rule=this.rule();const affordable=rule&&(this.player.inventory[rule.gemType]||0)>=rule.gemCount;
-      this.stage=affordable?'forge':'next';this.action.string=affordable?'强化武器':'继续狩猎';this.message.string=affordable?'回到营地，可消耗宝石打造武器':'战利品已入包';this.hero.setRotationFromEuler(0,20,0);
+      this.stage=affordable?'forge':'next';this.action.string=affordable?'强化武器':'继续狩猎';this.message.string=affordable?'回到营地，可消耗宝石打造武器':'战利品已入包';
     }else if(this.stage==='forge'){
       const w=this.player.equipment.weapon;
       const r=enhance(this.player,w.id);this.glow(r.levelAfter);
@@ -110,7 +115,22 @@ export class Hunt extends Component {
     this.sword.setProperty('emissiveScale', new Vec3(intensity, intensity, intensity));
   }
   refresh(){const w=this.player.equipment.weapon;this.status.string=(w?w.name+' +'+w.enhanceLevel:'训练剑')+'    星辉石 '+(this.player.inventory.starlight||0)+'    金币 '+this.player.gold;}
+  private updateSwing(dt: number) {
+    if (this.swingTime < 0) return;
+    this.swingTime += dt;
+    const t = this.swingTime;
+    const smooth = (fraction: number) => fraction * fraction * (3 - 2 * fraction);
+    const raise = smooth(Math.min(t / .16, 1));
+    const cut = smooth(Math.max(0, Math.min((t - .16) / .12, 1)));
+    const recover = smooth(Math.max(0, Math.min((t - .28) / .22, 1)));
+    this.swingWeights[0] = raise * (1 - cut);
+    this.swingWeights[1] = cut * (1 - recover);
+    const parts = this.knightMesh.mesh!.struct.primitives.length;
+    for (let part = 0; part < parts; part++) this.knightMesh.setWeights(this.swingWeights, part);
+    if (t >= .50) this.swingTime = -1;
+  }
   update(dt:number){
+    this.updateSwing(dt);
     if(!this.enemy||!this.engaged||this.stage!=='hunt')return;
     this.fight.update(Math.min(dt,.1));this.enemy.setPosition(this.target.x,-.94,this.target.y);
     if(this.fight.hero.hp<=0){this.stage='next';this.enemy.destroy();this.fight=new Combat(this.player,'map_1',Math.random,'manual');this.message.string='已退回营地';this.action.string='重新挑战';}
