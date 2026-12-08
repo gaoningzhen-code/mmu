@@ -32,7 +32,7 @@ export class Combat {
   private nextId = 1;
   private eliteRemaining: number;
   private warning: { eliteId: string; x: number; y: number } | null = null;
-  constructor(readonly player: Player, readonly mapId: string, private rng: RNG = Math.random) {
+  constructor(readonly player: Player, readonly mapId: string, private rng: RNG = Math.random, private pickup: 'automatic' | 'manual' = 'automatic') {
     const map = getMap(mapId);
     if (player.level < map.requiredLevel) throw new Error('Map locked');
     const s = deriveStats(player);
@@ -88,7 +88,7 @@ export class Combat {
       target.state = 'dead'; this.entities.delete(target.id);
       const drops = rollLoot(target.templateId!, this.mapId, 'easy', 'online', this.rng);
       // Rewards are applied here once; consumers use events for presentation only.
-      const levels = applyDrops(this.player, drops);
+      const levels = applyDrops(this.player, this.pickup === 'manual' ? { ...drops, items: [] } : drops);
       this.emit({ type: 'kill', monsterId: target.templateId!, drops });
       this.emit({ type: 'lootDrop', items: drops.items, x: target.x, y: target.y });
       for (const newLevel of levels) this.emit({ type: 'levelup', newLevel });

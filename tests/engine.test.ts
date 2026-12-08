@@ -78,3 +78,12 @@ it('ground beams belong only to colored equipment, gems glow on their surface',(
    expect(E.batchBeam([eq,gem])).toBe(quality==='white'?'none':quality);
  }
 });
+it('manual pickup awards currency on kill and equipment only on collection',()=>{
+ const player=E.createPlayer(), fight=new E.Combat(player,'map_1',()=>0,'manual');
+ fight.spawnMonster('map_1_mob_1',1,0);fight.playerAttack();fight.castSkill('star_burst');
+ const kill=fight.drainEvents().find(event=>event.type==='kill');
+ if(!kill || kill.type!=='kill')throw new Error('Expected kill');
+ expect(player.gold).toBe(kill.drops.gold);expect(player.bag).toHaveLength(0);
+ E.applyDrops(player,{...E.emptyDrops(),items:kill.drops.items});
+ expect(player.bag).toHaveLength(1);expect(player.gold).toBe(kill.drops.gold);
+});
