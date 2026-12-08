@@ -1,5 +1,5 @@
 import { movementPad, Wilderness } from "./Wilderness";
-import { resources, Texture2D, Camera, _decorator, Component, Node, Label, Color, Mesh, view, ResolutionPolicy, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, EventTouch } from 'cc';
+import { Vec4, EffectAsset, resources, Texture2D, Camera, _decorator, Component, Node, Label, Color, Mesh, view, ResolutionPolicy, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, EventTouch } from 'cc';
 import { Combat, createPlayer, applyDrops, equip, enhance, enhancementRule, createEquipment, stackItem, emptyDrops, dropAppearance } from './Rules.ts';
 const {ccclass}=_decorator;
 @ccclass('Hunt')
@@ -15,6 +15,7 @@ export class Hunt extends Component {
   private moving=false;
   private landscape!: Wilderness;
   private knightMesh!: MeshRenderer;
+  private armorFinish?: Material;
   private swingTime = -1;
   private stepPhase = 0;
   private swingWeights = [0, 0, 0, 0];
@@ -60,7 +61,7 @@ export class Hunt extends Component {
     if(!material){material=new Material();material.initialize({effectName:'builtin-standard'});material.setProperty('mainColor',color);this.surfaces.set(key,material);}
     r.setMaterial(material,0);return n;
   }
-  onDestroy(){this.landscape?.destroy();for(const mesh of this.forms.values())mesh.destroy();for(const mat of this.surfaces.values())mat.destroy();}
+  onDestroy(){this.armorFinish?.destroy();this.landscape?.destroy();for(const mesh of this.forms.values())mesh.destroy();for(const mat of this.surfaces.values())mat.destroy();}
   text(value:string,x:number,y:number,size:number){
     const n=new Node(value||'说明');this.hud.addChild(n);n.layer=Layers.Enum.UI_2D;n.setPosition(x,y);const l=n.addComponent(Label);l.string=value;l.fontSize=size;l.lineHeight=size+8;l.color=new Color(255,235,191);return l;
   }
@@ -113,21 +114,26 @@ export class Hunt extends Component {
   }
   rule(){const w=this.player.equipment.weapon;return w&&w.enhanceLevel<15?enhancementRule(w.enhanceLevel+1):null;}
   private applyArmorFinish() {
-    resources.load(['Knight/ForgedPlate/texture','Knight/ForgedFinish/texture'],Texture2D,(err,textures)=>{
-      if(err){console.error(err);return;}
+    resources.load('Knight/TemperedPlate',EffectAsset,(effectError,effect)=>{
+      if(effectError){console.error(effectError);return;}
       if(!this.isValid)return;
-      const [color,finish]=textures;
-      for(const slot of [0,1]){
-        const plate=this.knightMesh.getMaterialInstance(slot)!;
-        plate.recompileShaders({USE_ALBEDO_MAP:true,USE_PBR_MAP:true,USE_EMISSIVE_MAP:true});
-        plate.setProperty('mainTexture',color);
-        plate.setProperty('pbrMap',finish);
-        plate.setProperty('roughness',1);
-        plate.setProperty('metallic',1);
-        plate.setProperty('emissiveMap',color);
-        plate.setProperty('emissiveScale',new Vec3(.48,.43,.38));
-      }
+      resources.load(['Knight/ForgedPlate/texture','Knight/ForgedFinish/texture'],Texture2D,(err,textures)=>{
+        if(err){console.error(err);return;}
+        if(!this.isValid)return;
+        const material=new Material();
+        material.initialize({effectAsset:effect});
+        material.setProperty('plateColor',textures[0]);
+        material.setProperty('plateFinish',textures[1]);
+        for(const slot of [0,1])this.knightMesh.setMaterial(material,slot);
+        this.armorFinish=material;
+        this.refreshArmorLevels();
+      });
     });
+  }
+  private refreshArmorLevels(){
+    const {helmet,armor,pants,boots}=this.player.equipment;
+    this.armorFinish?.setProperty('levels',new Vec4(helmet?.enhanceLevel??0,armor?.enhanceLevel??0,
+      pants?.enhanceLevel??0,boots?.enhanceLevel??0));
   }
   private applyEmissionMap(name: string, materials: Material[]) {
     resources.load('Knight/'+name+'/texture',Texture2D,(err,texture)=>{
@@ -145,7 +151,7 @@ export class Hunt extends Component {
     this.sword.setProperty('emissiveScale',new Vec3(
       .78*ember + 2.45*gold, .42*ember + 1.60*gold, .2*ember + 1.05*gold));
   }
-  refresh(){const w=this.player.equipment.weapon;this.status.string=(w?w.name+' +'+w.enhanceLevel:'训练剑')+'    星辉石 '+(this.player.inventory.starlight||0)+'    金币 '+this.player.gold;}
+  refresh(){this.refreshArmorLevels();const w=this.player.equipment.weapon;this.status.string=(w?w.name+' +'+w.enhanceLevel:'训练剑')+'    星辉石 '+(this.player.inventory.starlight||0)+'    金币 '+this.player.gold;}
   private drawHealth() {
     const {hp,maxHp}=this.fight.hero;
     if(hp===this.lastHp)return;

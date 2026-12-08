@@ -1,0 +1,63 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: plate-vs
+      frag: plate-fs
+      rasterizerState: { cullMode: none }
+      properties:
+        plateColor: { value: white }
+        plateFinish: { value: white }
+        levels: { value: [0,0,0,0] }
+}%
+
+CCProgram plate-vs %{
+  precision highp float;
+  #include <surfaces/effect-macros/common-macros>
+  #include <surfaces/includes/common-vs>
+  out float partLevel;
+  uniform ArmorState { vec4 levels; };
+  #define CC_SURFACES_VERTEX_MODIFY_UV
+  void SurfacesVertexModifyUV(inout SurfacesStandardVertexIntermediate In) {
+    // Bind enhancement to the rest mesh even while the arm and legs deform.
+    float h = a_position.y;
+    float x = abs(a_position.x);
+    partLevel = h > .385 && x < .20 ? levels.x :
+      (h > -.23 || (x > .29 && h > -.33)) ? levels.y :
+      h > -.59 ? levels.z : levels.w;
+  }
+  #include <surfaces/includes/standard-vs>
+  #include <shading-entries/main-functions/render-to-scene/vs>
+}%
+
+CCProgram plate-fs %{
+  precision highp float;
+  #include <surfaces/effect-macros/common-macros>
+  #include <surfaces/includes/common-fs>
+  in float partLevel;
+  uniform sampler2D plateColor;
+  uniform sampler2D plateFinish;
+  #define CC_SURFACES_FRAGMENT_MODIFY_BASECOLOR_AND_TRANSPARENCY
+  vec4 SurfacesFragmentModifyBaseColorAndTransparency() {
+    return vec4(SRGBToLinear(texture(plateColor,v_uv).rgb),1.);
+  }
+  #define CC_SURFACES_FRAGMENT_MODIFY_PBRPARAMS
+  vec4 SurfacesFragmentModifyPBRParams() {
+    vec4 finish=texture(plateFinish,v_uv);
+    return vec4(1.,finish.g,finish.b,.5);
+  }
+  #define CC_SURFACES_FRAGMENT_MODIFY_EMISSIVE
+  vec3 SurfacesFragmentModifyEmissive() {
+    vec3 surface=texture(plateColor,v_uv).rgb;
+    float hot=smoothstep(8.,9.,partLevel);
+    float peak=clamp((partLevel-9.)/6.,0.,1.);
+    float edge=smoothstep(.15,.83,surface.r);
+    float gilding=smoothstep(.27,.75,surface.g/max(.02,surface.r));
+    vec3 ember=mix(vec3(1.0,.085,.014),vec3(1.,.51,.10),gilding);
+    vec3 gold=mix(vec3(1.,.26,.035),vec3(1.,.84,.39),gilding);
+    return SRGBToLinear(surface)*vec3(.48,.43,.38)
+      + hot*edge*mix(ember*.91,gold*3.35,peak);
+  }
+  #include <lighting-models/includes/standard>
+  #include <surfaces/includes/standard-fs>
+  #include <shading-entries/main-functions/render-to-scene/fs>
+}%
