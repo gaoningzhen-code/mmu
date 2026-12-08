@@ -1,5 +1,5 @@
 import { movementPad, Wilderness } from "./Wilderness";
-import { Camera, _decorator, Component, Node, Label, Color, Mesh, view, ResolutionPolicy, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, EventTouch } from 'cc';
+import { resources, Texture2D, Camera, _decorator, Component, Node, Label, Color, Mesh, view, ResolutionPolicy, profiler, Graphics, UITransform, Layers, MeshRenderer, Material, utils, primitives, Vec3, EventTouch } from 'cc';
 import { Combat, createPlayer, applyDrops, equip, enhance, enhancementRule, createEquipment, stackItem, emptyDrops, dropAppearance } from './Rules.ts';
 const {ccclass}=_decorator;
 @ccclass('Hunt')
@@ -28,7 +28,10 @@ export class Hunt extends Component {
     this.hud=scene.getChildByName('Canvas')!;
     this.knightMesh=this.hero.getComponent(MeshRenderer)!;
     this.sword=this.knightMesh.getMaterialInstance(2)!;
-    this.sword.recompileShaders({USE_EMISSIVE_MAP:false});
+    this.applyEmissionMap('BladeHeat', [this.sword]);
+    const armor = [0,1].map(slot => this.knightMesh.getMaterialInstance(slot)!);
+    this.applyEmissionMap('ArmorInlay', armor);
+    for (const plate of armor) plate.setProperty('emissiveScale', new Vec3(1.05,.85,.7));
     this.glow(0);
     this.landscape=new Wilderness(scene.getChildByName('Main Camera')!.getComponent(Camera)!);
     this.landscape.shadow(this.hero,-.95,1.1);
@@ -111,15 +114,21 @@ export class Hunt extends Component {
     this.refresh();
   }
   rule(){const w=this.player.equipment.weapon;return w&&w.enhanceLevel<15?enhancementRule(w.enhanceLevel+1):null;}
+  private applyEmissionMap(name: string, materials: Material[]) {
+    resources.load('Knight/'+name+'/texture',Texture2D,(err,texture)=>{
+      if(err){console.error(err);return;}
+      if(!this.isValid)return;
+      for(const material of materials){
+        material.recompileShaders({USE_EMISSIVE_MAP:true});
+        material.setProperty('emissiveMap',texture);
+      }
+    });
+  }
   glow(level:number){
     const ember = Math.min(level / 9, 1);
     const gold = Math.max(0, (level - 9) / 6);
-    this.sword.setProperty('emissive', new Color(
-      Math.round(192 * ember + 63 * gold),
-      Math.round(64 * ember + 152 * gold),
-      Math.round(16 * ember + 99 * gold), 255));
-    const intensity = 1 + 1.5 * gold * gold;
-    this.sword.setProperty('emissiveScale', new Vec3(intensity, intensity, intensity));
+    this.sword.setProperty('emissiveScale',new Vec3(
+      .78*ember + 2.45*gold, .42*ember + 1.60*gold, .2*ember + 1.05*gold));
   }
   refresh(){const w=this.player.equipment.weapon;this.status.string=(w?w.name+' +'+w.enhanceLevel:'训练剑')+'    星辉石 '+(this.player.inventory.starlight||0)+'    金币 '+this.player.gold;}
   private drawHealth() {
