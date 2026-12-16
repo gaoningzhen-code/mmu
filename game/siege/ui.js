@@ -1,3 +1,4 @@
+import {glyph} from './glyphs'
 import {camera} from './camera'
 import {allowed,parts,dress,loadout,campaign,forge,price,risk,settle,Siege,troops,gems} from '../../engine/siege'
 import {finish,figure} from './finish'
@@ -20,23 +21,33 @@ if(!c.outfitVersion){
 }
 let levels=finish(p), suit=loadout(p),preview=null
 function refresh(){levels=finish(p);suit=loadout(p)}
+$('#gear').innerHTML=glyph('gear')+'装备'
+$('#look').innerHTML=glyph('wing')+'翼甲'
 function header(){
- $('#stage').textContent='第 '+String(c.stage).padStart(2,'0')+' 关  /  '+(c.lost?'追缴装备':'魔堡远征')
- $('#money').innerHTML='<span><i style="'+icon(5)+'"></i>'+p.gold.toLocaleString()+'</span><span><i style="'+icon(6)+'"></i>'+Object.values(p.inventory).reduce((a,b)=>a+b,0)+'</span>'
+ $('#stage').textContent='第 '+String(c.stage).padStart(2,'0')+' 关'+(c.lost?' · 追缴':'')
+ $('#money').innerHTML='<span>'+glyph('coin')+p.gold.toLocaleString()+'</span><span>'+glyph('gem')+Object.values(p.inventory).reduce((a,b)=>a+b,0)+'</span>'
+}
+function renderDeck(){
+ $('#deck').innerHTML=troops.map((t,i)=>'<button aria-label="'+t.name+' '+t.role+'" title="'+t.name+' · '+t.role+'" aria-pressed="'+(choice===i)+'" class="'+(choice===i?'chosen':'')+'">'+glyph(['knight','mage','titan'][i])+['骑士','法师','巨灵'][i]+'</button>').join('')
+ Array.from($('#deck').children).forEach((el,i)=>el.onclick=()=>{
+   choice=i
+   renderDeck()
+   $('#hint').textContent=army.length===6?'已满 · 六队':troops[i].role+' · 点金线外'
+ })
 }
 function drawSetup(){
  refresh()
  header()
  $('#status').textContent=c.lost?'追缴中 · 不再掉装':c.stage<3?'新手保护 · 不掉装':risk(c)?'战败 25% 扣押一件':'未携带装备'
- $('#hint').textContent=army.length===6?'已满 · 可撤回':'金线外落兵 · 双指缩放'
+ $('#hint').textContent=army.length===6?'已满 · 可撤回':'点击金线外侧部署'
  $('#total').textContent='出战 '+army.length+' / 6'
- $('#deck').innerHTML=troops.map((t,i)=>'<button style="--pos:'+i*50+'%" class="'+(choice===i?'chosen':'')+'">'+t.name+'<small>'+t.role+'</small></button>').join('')
- Array.from($('#deck').children).forEach((el,i)=>el.onclick=()=>{choice=i;drawSetup()})
+ renderDeck()
+ if(battle)return
  $('#go').disabled=!army.length
  $('#undo').disabled=$('#clear').disabled=!army.length
- $('#go').textContent='进攻魔堡'
- $('#undo').textContent='撤回'
- $('#clear').textContent='清空'
+ $('#go').innerHTML='出击'+glyph('go')
+ $('#undo').innerHTML=glyph('undo')+'撤回'
+ $('#clear').innerHTML=glyph('clear')+'清空'
  paint()
 }
 const icon=i=>'--xy:'+(i%3)*50+'% '+Math.floor(i/3)*50+'%'
@@ -120,7 +131,7 @@ function resolveBattle(){
  refresh()
  header()
  modal.hidden=false
- modal.innerHTML='<h2>'+(win?'魔堡已破':'远征失利')+'</h2><p>'+reward+'</p><button id="again">返回布阵</button>'
+ modal.innerHTML='<div class="result">'+glyph(win?'wing':'knight')+'<h2>'+(win?'魔堡已破':'远征失利')+'</h2><p>'+reward+'</p><button id="again">返回布阵</button></div>'
  btn('#again',()=>{modal.hidden=true;toggle(false);drawSetup()})
 }
 function bar(x,y,w,f,color){
@@ -181,7 +192,8 @@ function paint(){
  $('#go').textContent=fast?'切回常速':'两倍速'
  ;['#undo','#clear'].forEach((id,i)=>{
    $(id).disabled=s.cooldown[i]>0
-   $(id).innerHTML='<i style="'+icon(7+i)+'"></i>'+(i?'圣愈':'战吼')+(s.cooldown[i]?' '+Math.ceil(s.cooldown[i]/10):'')
+   const label=s.cooldown[i]?Math.ceil(s.cooldown[i]/10)+'s':i?'圣愈':'战吼'
+   if($(id).textContent!==label)$(id).innerHTML=glyph(i?'heal':'rage')+label
  })
  const all=[...s.buildings,...s.guards,...s.allies].sort((a,b)=>a.y-b.y)
  for(const u of all){
