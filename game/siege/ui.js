@@ -1,11 +1,12 @@
-import {allowed,dress,loadout,campaign,forge,price,risk,settle,Siege,troops,gems} from '../../engine/siege'
+import {camera} from './camera'
+import {allowed,parts,dress,loadout,campaign,forge,price,risk,settle,Siege,troops,gems} from '../../engine/siege'
 import {finish,figure} from './finish'
 import {equip} from '../../engine/player'
 import {enhancementRule,successRate} from '../../engine/enhance'
 import {equipmentAttributes} from '../../engine/item'
 const $=id=>document.querySelector(id), btn=(id,fn)=>$(id).onclick=fn
 const ctx=$('canvas').getContext('2d'), modal=$('aside'), key='ember-pass-v1'
-ctx.scale(2.4,2.4)
+
 let c=campaign(), persistent=true
 try{c=JSON.parse(localStorage.getItem(key))||c}catch{persistent=false}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(c))}catch{persistent=false}}
@@ -21,13 +22,13 @@ let levels=finish(p), suit=loadout(p),preview=null
 function refresh(){levels=finish(p);suit=loadout(p)}
 function header(){
  $('#stage').textContent='第 '+String(c.stage).padStart(2,'0')+' 关  /  '+(c.lost?'追缴装备':'魔堡远征')
- $('#money').textContent='金币 '+p.gold+'  ·  宝石 '+Object.values(p.inventory).reduce((a,b)=>a+b,0)
+ $('#money').innerHTML='<span><i style="'+icon(5)+'"></i>'+p.gold.toLocaleString()+'</span><span><i style="'+icon(6)+'"></i>'+Object.values(p.inventory).reduce((a,b)=>a+b,0)+'</span>'
 }
 function drawSetup(){
  refresh()
  header()
  $('#status').textContent=c.lost?'追缴中 · 不再掉装':c.stage<3?'新手保护 · 不掉装':risk(c)?'战败 25% 扣押一件':'未携带装备'
- $('#hint').textContent=army.length===6?'阵容已满，可撤回调整':'选兵后点击金线外侧部署'
+ $('#hint').textContent=army.length===6?'已满 · 可撤回':'金线外落兵 · 双指缩放'
  $('#total').textContent='出战 '+army.length+' / 6'
  $('#deck').innerHTML=troops.map((t,i)=>'<button style="--pos:'+i*50+'%" class="'+(choice===i?'chosen':'')+'">'+t.name+'<small>'+t.role+'</small></button>').join('')
  Array.from($('#deck').children).forEach((el,i)=>el.onclick=()=>{choice=i;drawSetup()})
@@ -38,35 +39,62 @@ function drawSetup(){
  $('#clear').textContent='清空'
  paint()
 }
-function workshop(msg=''){
+const icon=i=>'--xy:'+(i%3)*50+'% '+Math.floor(i/3)*50+'%'
+const colors={white:'#aeb5c0',blue:'#52b4ff',purple:'#ce83ff',gold:'#ffbc43'}
+function workshop(id,msg=''){
  header()
+ refresh()
  modal.hidden=false
- refresh();const s=suit
- modal.innerHTML='<div class="row"><h2>装备工坊</h2><button id="back">返回</button></div>全军攻击 +'+((s.attack-1)*100).toFixed(1)+'%　生命 +'+((s.health-1)*100).toFixed(1)+'%<small>远征 Lv.'+p.level+' · 暴击 '+Math.round(s.critChance*100)+'% · 吸血 '+Math.round(s.lifeSteal*100)+'%<br>'+(s.set||'无套装')+' '+s.count+'/4 · '+(s.count>=2?'星环已激活':'星环未激活')+'<br>两件攻击 +8% ｜ 三件生命 +12% ｜ 四件暴击 +10%</small><p id="notice"></p><small>随军装备 · 点击收回可存入安全仓库</small>'
- $('#notice').textContent=msg|| (persistent?'金币与宝石共同强化，最高 +15':'当前环境无法保存进度')
- btn('#back',()=>{modal.hidden=true;drawSetup()})
- function row(e,worn){
-   const el=document.createElement('div'), attr=equipmentAttributes(e)
-   el.className='row'
-   el.innerHTML='<b style="color:'+({gold:'#ffcd50',purple:'#d699ff',blue:'#91ceff',white:'#eee'})[e.quality]+';text-shadow:0 0 '+(e.enhanceLevel>=9?e.enhanceLevel-4:0)+'px #ff6600">'+e.name+' +'+e.enhanceLevel+'<small>'+(attr.attack?'攻击 '+attr.attack.toFixed(1):'防御 '+attr.defense.toFixed(1))+'</small></b>'
-   el.firstChild.insertAdjacentHTML('beforeend','<small>Lv.'+e.level+' · '+e.affixes.map(a=>({attackPercent:'攻击',defensePercent:'防御',critChance:'暴击',lifeSteal:'吸血'})[a.stat]+'+'+Math.round(a.value*100)+'%').join(' ')+'</small>')
-   const action=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;el.append(b)}
-   if(worn&&e.enhanceLevel<15){
-     const n=e.enhanceLevel+1,r=enhancementRule(n)
-     action('强化 '+Math.round(successRate(n,p.luck)*100)+'%',()=>{
-       try{const res=forge(p,e);save();workshop(({success:'强化成功',destroyed:'装备已破碎',reset:'回退至 +7',downgrade:'降低一级'})[res])}catch(err){workshop(err.message)}
-     })
-     el.firstChild.insertAdjacentHTML('beforeend','<small>'+price(e)+' 金币 · '+gems[r.gemType]+' '+p.inventory[r.gemType]+'/'+r.gemCount+(n>=10?' · 可能碎装':n>=7?' · 失败降级':'')+'</small>')
+ const s=suit
+ const equipped=parts.map(slot=>p.equipment[slot])
+ const e=[...equipped,...p.bag].find(v=>v&&v.id===id)||equipped.find(Boolean)||p.bag[0]
+ const worn=!!e&&equipped.includes(e)
+ const scroll=$('#bag')?.scrollTop||0
+ modal.innerHTML='<div class="row"><h2>装备工坊</h2>'+$('#money').outerHTML.replace('id="money"','class="currency"')+'<button id="back">返回</button></div>'+
+ '<div class="summary"><canvas width="480" height="420"></canvas><div><h3>远征 Lv.'+p.level+'　'+(s.set||'散件')+' '+s.count+'/4</h3>攻击 +'+((s.attack-1)*100).toFixed(1)+'%　生命 +'+((s.health-1)*100).toFixed(1)+'%<small>暴击 '+Math.round(s.critChance*100)+'%　吸血 '+Math.round(s.lifeSteal*100)+'%</small><h3>'+(s.count>=2?'星环已激活':'集齐两件激活星环')+'</h3><small>2 件攻击 +8%　3 件生命 +12%<br>4 件暴击 +10%</small></div></div>'+
+ '<h3>随军装备</h3><div class="grid" id="worn"></div><div id="details"></div><h3>安全仓库　'+p.bag.length+' 件</h3><div class="grid" id="bag"></div>'
+ preview={g:modal.querySelector('canvas').getContext('2d'),values:levels,pieces:s.count}
+ btn('#back',()=>{preview=null;modal.hidden=true;drawSetup()})
+ function tile(v,i,container){
+   const b=document.createElement('button')
+   if(!v){
+     b.className='tile empty'
+     b.disabled=true
+     b.textContent=['武器','头盔','胸甲','护腿','战靴'][i]
+   }else{
+     b.className='tile'+(v===e?' selected':'')
+     b.style.cssText=icon(parts.indexOf(v.slot))+';--q:'+colors[v.quality]
+     b.title=v.name+' +'+v.enhanceLevel
+     b.setAttribute('aria-label',b.title)
+     b.innerHTML='<em>+'+v.enhanceLevel+'</em>'
+     b.onclick=()=>workshop(v.id)
    }
-   action(worn?'收回':'装备',()=>{
-     if(worn){p.bag.push(e);p.equipment[e.slot]=null}else equip(p,e.id)
-     save();workshop()
-   })
-   modal.append(el)
+   $(container).append(b)
  }
- Object.values(p.equipment).filter(Boolean).forEach(e=>row(e,true))
- modal.insertAdjacentHTML('beforeend','<small>安全仓库 · '+p.bag.length+' 件</small>')
- p.bag.forEach(e=>row(e,false))
+ equipped.forEach((v,i)=>tile(v,i,'#worn'))
+ p.bag.forEach((v,i)=>tile(v,i,'#bag'))
+ $('#bag').scrollTop=scroll
+ const panel=$('#details')
+ panel.textContent=msg||'暂无装备'
+ if(!e)return
+ const a=equipmentAttributes(e),n=e.enhanceLevel+1
+ const r=worn&&n<=15?enhancementRule(n):null
+ panel.innerHTML='<b style="color:'+colors[e.quality]+'">'+e.name+' +'+e.enhanceLevel+'</b>　Lv.'+e.level+'　'+(a.attack?'攻击 '+a.attack.toFixed(1):'防御 '+a.defense.toFixed(1))+
+ '<small>'+e.affixes.map(a=>({attackPercent:'攻击',defensePercent:'防御',critChance:'暴击',lifeSteal:'吸血'})[a.stat]+' +'+Math.round(a.value*100)+'%').join('　')+'</small>'+
+ '<small id="notice"></small><small>'+(r?price(e)+' 金币 · '+gems[r.gemType]+' '+p.inventory[r.gemType]+'/'+r.gemCount+(n>=10?' · 可能碎装':n>=7?' · 失败降级':''):worn?'已满级':'存放在仓库，战败不会掉落')+'</small>'+
+ '<div class="row"><button id="wear">'+(worn?'收回':'装备')+'</button>'+(r?'<button id="forge">强化 '+Math.round(successRate(n,p.luck)*100)+'%</button>':'')+'</div>'
+ $('#notice').textContent=msg||(!persistent?'无法保存进度':'')
+ if(r)btn('#forge',()=>{
+   try{
+     const res=forge(p,e)
+     save()
+     workshop(e.id,({success:'强化成功',destroyed:'装备已破碎',reset:'回退至 +7',downgrade:'降低一级'})[res])
+   }catch(err){$('#notice').textContent=err.message}
+ })
+ btn('#wear',()=>{
+   if(worn){p.bag.push(e);p.equipment[e.slot]=null}else equip(p,e.id)
+   save();workshop(e.id)
+ })
 }
 btn('#gear',()=>{preview=null;workshop()})
 btn('#undo',()=>{if(battle)battle.skill(0);else{army.pop();drawSetup()}})
@@ -82,7 +110,7 @@ btn('#go',()=>{
  army.forEach(a=>battle.add(...a))
  fast=false
  toggle(true)
- $('#hint').textContent=army.length<6?'攻破中央魔堡 · 外围可增援':'攻破中央魔堡 · 全军出击'
+ $('#hint').textContent=army.length<6?'攻破魔堡 · 可增援':'全军出击'
  paint()
 })
 function resolveBattle(){
@@ -117,21 +145,20 @@ btn('#look',()=>{
  nav.lastChild.click()
  btn('#close',()=>{preview=null;modal.hidden=true;drawSetup()})
 })
-$('article>canvas').onpointerdown=e=>{
+const beginMap=camera($('article>canvas'),(x,y)=>{
  if(!modal.hidden)return
- const r=e.currentTarget.getBoundingClientRect()
- const x=(e.clientX-r.left)*400/r.width,y=(e.clientY-r.top)*500/r.height
- if(army.length>=6){$('#hint').textContent=battle?'已出战六队':'阵容已满，可撤回调整';return}
- if(!allowed(x,y)){$('#hint').textContent='请点金色虚线外的空地';return}
- if(!battle&&army.some(([a,b])=>Math.hypot(x-a,y-b)<30)){$('#hint').textContent='位置太近，换一处空地';return}
+ if(army.length>=6){$('#hint').textContent=battle?'已出战六队':'已满 · 可撤回';return}
+ if(!allowed(x,y)){$('#hint').textContent='请点金线外侧';return}
+ if(!battle&&army.some(([a,b])=>Math.hypot(x-a,y-b)<30)){$('#hint').textContent='位置太近，请换位';return}
  if(battle&&!battle.add(x,y,choice))return
  army.push([x,y,choice])
- if(battle&&army.length===6)$('#hint').textContent='攻破中央魔堡 · 全军出击'
+ if(battle&&army.length===6)$('#hint').textContent='全军出击'
  if(!battle)drawSetup()
-}
+})
 function paint(){
  if(preview){
    const {g,values,pieces}=preview
+   g.setTransform(g.canvas.width/840,0,0,g.canvas.height/730,0,0)
    const bg=g.createRadialGradient(420,450,0,420,420,400)
    bg.addColorStop(0,'#583126');bg.addColorStop(1,'#11121b')
    g.fillStyle=bg;g.fillRect(0,0,840,730)
@@ -139,7 +166,7 @@ function paint(){
    return
  }
  if(!modal.hidden)return
- ctx.clearRect(0,0,400,500)
+ beginMap(ctx)
  const s=battle
  if(army.length<6){
    ctx.save();ctx.strokeStyle='#ffd080';ctx.setLineDash([5,5]);ctx.strokeRect(55,83,290,314)
@@ -149,12 +176,12 @@ function paint(){
    for(const [x,y,k] of army)figure(ctx,x,y+15,54,k,levels,suit.count,x>200)
    return
  }
- $('#status').textContent='剩余 '+Math.ceil(90-s.time/10)+' 秒'
+ $('#status').textContent='剩余 '+Math.ceil(90-s.time/10)+' 秒 · 已破 '+s.buildings.filter(b=>b.hp<=0).length+'/5'
  $('#total').textContent='出战 '+army.length+'/6'
  $('#go').textContent=fast?'切回常速':'两倍速'
  ;['#undo','#clear'].forEach((id,i)=>{
    $(id).disabled=s.cooldown[i]>0
-   $(id).textContent=(i?'圣愈':'战吼')+(s.cooldown[i]?' '+Math.ceil(s.cooldown[i]/10):'')
+   $(id).innerHTML='<i style="'+icon(7+i)+'"></i>'+(i?'圣愈':'战吼')+(s.cooldown[i]?' '+Math.ceil(s.cooldown[i]/10):'')
  })
  const all=[...s.buildings,...s.guards,...s.allies].sort((a,b)=>a.y-b.y)
  for(const u of all){
