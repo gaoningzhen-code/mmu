@@ -140,7 +140,7 @@ cape.shape_key_add(name='Pinned folds')
 waves=[]
 for freq in [1,2,3]:
     for phase in [0,pi/2]:
-        key=cape.shape_key_add(name='Breeze %d'%freq)
+        key=cape.shape_key_add(name='Breeze %d'%freq,from_mix=False)
         key.slider_min=-1
         for i,v in enumerate(key.data):
             u=i%81/80;h=(i//81)/36

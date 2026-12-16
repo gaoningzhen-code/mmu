@@ -142,9 +142,18 @@ mix.inputs[1].default_value=(.005,.029,.043,1);mix.inputs[2].default_value=(.55,
 nt.links.new(tex.outputs[0],mix.inputs[0])
 nt.links.new(mix.outputs[0],nt.nodes['Principled BSDF'].inputs['Base Color'])
 # Keep the mantle pinned to the collar and clear of the shell tips.
-for key in cape.data.shape_keys.key_blocks:
+keys=list(cape.data.shape_keys.key_blocks)
+for index,key in enumerate(keys):
     for i,pt in enumerate(key.data):
         h=(i//81)/36;u=i%81/80
+        # Older studies captured the active mix when adding each new key.
+        if index:
+            freq=(index+1)//2
+            phase=0 if index%2 else pi/2
+            a=phase-h*(4+freq*2)+u*freq
+            delta=V((sin(a),.68*cos(a),.15*sin(a+.4)))*h**1.21*[0,.073,.031,.012][freq]
+            pt.co=keys[0].data[i].co+delta
+            continue
         pt.co.x-=.034+.085*h
         pt.co.y-=.065*max(0,1-h/.29)
         pt.co.y+=.012*sin(37*u+h*3)*h
